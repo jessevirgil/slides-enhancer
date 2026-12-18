@@ -13,7 +13,6 @@ body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.54 -apple-sys
 main,header,footer{max-width:1180px;margin:auto;padding-left:44px;padding-right:44px}
 header{display:flex;align-items:center;gap:12px;height:94px;font-size:20px;letter-spacing:-.6px;font-weight:680}
 header img{width:40px;height:40px}
-header small{margin-left:auto;color:var(--sub);font-size:14px;font-weight:500;letter-spacing:0}
 main{padding-top:24px;padding-bottom:30px}
 h1,h2,h3{margin:0;letter-spacing:-.035em;line-height:1.17}
 h1{font-size:clamp(34px,4.6vw,56px);letter-spacing:-.048em}
@@ -22,18 +21,12 @@ h3{font-size:17px;letter-spacing:-.02em;font-weight:640}
 p{color:var(--sub);margin:10px 0 0}
 a{color:var(--blue);text-underline-offset:3px;font-weight:600}a:hover{text-decoration-thickness:2px}
 b,strong{font-weight:610;color:var(--ink)}
-a b{color:inherit}
 .lead{font-size:19px;line-height:1.52;max-width:790px}
 .split{display:grid;grid-template-columns:1fr 1.38fr;gap:52px;margin:38px 0 40px;align-items:start}
 .guide{padding-top:6px}
 .pill{display:inline-flex;gap:8px;align-items:center;text-decoration:none;padding:11px 20px;border-radius:28px;background:var(--blue);color:var(--paper);font-weight:590;letter-spacing:-.015em;margin:20px 0 8px}
 .pill:hover{filter:brightness(1.1)}
 hr{border:none;border-top:1px solid var(--edge);margin:22px 0}
-code{font-family:ui-monospace,monospace;font-size:.92em;word-break:break-word;color:var(--ink);user-select:all}
-summary{font-weight:620;cursor:pointer;padding:4px 0;color:var(--blue);list-style:none}
-summary::-webkit-details-marker{display:none} summary::before{content:'›';display:inline-block;font-weight:500;font-size:24px;line-height:1;vertical-align:-1px;margin-right:10px}
-details[open] summary::before{transform:rotate(90deg)}
-ol{padding-inline-start:1.4em;margin:10px 0 0;color:var(--sub)}li{padding-inline-start:4px;margin:8px 0}li::marker{font-weight:650;color:var(--blue)}
 .preview{background:var(--dim);border-radius:25px;padding:24px 26px 23px;min-width:0}
 .heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
 button,input{font:inherit;color:inherit}
@@ -62,30 +55,23 @@ footer{margin-bottom:25px;display:flex;align-items:center;justify-content:space-
 footer a{white-space:nowrap}
 @media (prefers-color-scheme:dark){:root{color-scheme:dark;--paper:#141b26;--dim:#1d2937;--tint:#303f52;--edge:#394957;--blue:#9ecaff;--ink:#edf5ff;--sub:#bfd0e1}}
 @media (max-width:880px){.split{gap:24px;grid-template-columns:1fr}main,header,footer{padding-left:22px;padding-right:22px}header{height:76px}main{padding-top:16px}.more{gap:22px}#art{max-height:none}}
-@media (max-width:570px){.more{grid-template-columns:1fr}footer{display:block}footer a{display:block;margin-top:8px}.preview{padding:17px}.entry{grid-template-columns:1fr 85px;gap:6px 14px}.entry label{grid-column:1}.entry input[type=range]{grid-row:2}.value{grid-area:1/2/3/3}.scenic{padding:11px}h2{font-size:21px}header small{font-size:13px}.lead{font-size:17px}.split{margin:24px 0 30px}header{font-size:18px}header img{width:34px;height:34px}}
+@media (max-width:570px){.more{grid-template-columns:1fr}footer{display:block}footer a{display:block;margin-top:8px}.preview{padding:17px}.entry{grid-template-columns:1fr 85px;gap:6px 14px}.entry label{grid-column:1}.entry input[type=range]{grid-row:2}.value{grid-area:1/2/3/3}.scenic{padding:11px}h2{font-size:21px}.lead{font-size:17px}.split{margin:24px 0 30px}header{font-size:18px}header img{width:34px;height:34px}}
 </style>
 </head>
 <body>
-<header><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAACXBIWXMAAAPoAAAD6AG1e1JrAAAEEElEQVRogdVaWU8TURTuH1BnjIrRmBiNxieXNzEuj6BEmVurRsEYMS6IoCaaGAVUsNHELeiDoW/I3Ja1YqI+iEvERqOYgGIBTVwQUFDRUlxCrRxzrsxY2umkU8PcMskXytzbud935zunnXNqsUQ5JqTLC0VJtgtEfiRI9L0oyUGRUDAFkhzENXFtkcgnBHJ5gSXWY5LkmisSWmcaWRKrKOoeZ6VzdMmLxJkqSrKPO1miDYFQv0DK10Qjn2aqTf7DXqIkr4ywjUBoP3dyJGYRvvGSa/a/3ZfoVe6kiGHUMvLj1zoXJQAZMA55iGUnTJX8ydD4IMlFlr+5NgHIEOMQJPoQBfRoDSatc4H12B046GiEwrImLjjoaGQcpthc2gKI3G3RSp3ztrmhtaMfAkFICHjf9sO8LLeWhYIWLWXy7dfcSQfCcLn+leZd0BTwsmuAO+FAGNo7/bEL+DE4pL6xpqEDJtucpgfoZJsT3J4Olcf3wd+xCwhVbnc+011oyd7rkJx3/b/Ibs6/oHke1w7lMioCSq60MsRLfuq6cvjwJJf9NV3AltP32a1F4Gs9O0Qbyy4+B/ByJ+woOm+egLlba6HuwbuIQMNzOBY6N+NkAwz8DMK5Gm/EdVbklEJfcw4T8LlpDyzPKU2sO5B5qoGNKde6WNcG0zaUM89XVRZAoH0XI68A/8fzmfklbB7XGMCdDyWvYP8lDyNYWVEYIWCwLRsqKgogI/+CeQIwA4VnoYlWCqsO14Pv268R10JBawpuqfOW7XYw6yD5T025sDTbYa6FtIC2ufu0B2ZsqoKUQzfhy0BAJY93JXz+zuEg3n7cxCDWI6/YxuP9qIro9Q1qkheH02jX4zxIsnFIo3oBi7jX0gvTN1bCzMxq/ffml2ieN01AtIAN97xR2M0QoLXzep438tXDPtoCjJJHnK9thTPVXv4C1hffhYGfxsgv23+DfSr7fwRh6b4b/AQYJY+WwZ1H8spc5etFso6dRkVA2pF6w7ZZnHuN2QZ3XpmPr09XPWdjpgrIOusxRD4UaBvFQhjMIi8LYcXAKHkFaBvcee5BXCQ3Q58/AJtO3ouZvBIPerYRzRJgBuzxCgh9qK+93xG1sDSamGJzwRXPu/ge6l90+iMCdUyVVcpvveJOOBCGsqiFLa3SYpYbnr/xcScdGEbLW1/Es7ZaWmQdyCgeJMPF3bM1Xi444GgE6ejt6MVdiXaN/fK6SGgxbyJi/Dj2t6HNnwgYhzwkrHXOV5p8bv6EqCEIhFapXUrsgCdyg1sMh0S/TrDSWSMb3Va6asw0uokzVbtbb6UpqC6BbeMX0ulq3d9LYAccm8gYJLwJiyrkIUGi1RG20TuwiYwpFnMtdgNN/7kNkbtxbewFq9lG4/gDAouhXpppM0sAAAAASUVORK5CYII=" alt="">Slides Enhancer<small>Version 2.0</small></header>
+<header><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAACXBIWXMAAAPoAAAD6AG1e1JrAAAEEElEQVRogdVaWU8TURTuH1BnjIrRmBiNxieXNzEuj6BEmVurRsEYMS6IoCaaGAVUsNHELeiDoW/I3Ja1YqI+iEvERqOYgGIBTVwQUFDRUlxCrRxzrsxY2umkU8PcMskXytzbud935zunnXNqsUQ5JqTLC0VJtgtEfiRI9L0oyUGRUDAFkhzENXFtkcgnBHJ5gSXWY5LkmisSWmcaWRKrKOoeZ6VzdMmLxJkqSrKPO1miDYFQv0DK10Qjn2aqTf7DXqIkr4ywjUBoP3dyJGYRvvGSa/a/3ZfoVe6kiGHUMvLj1zoXJQAZMA55iGUnTJX8ydD4IMlFlr+5NgHIEOMQJPoQBfRoDSatc4H12B046GiEwrImLjjoaGQcpthc2gKI3G3RSp3ztrmhtaMfAkFICHjf9sO8LLeWhYIWLWXy7dfcSQfCcLn+leZd0BTwsmuAO+FAGNo7/bEL+DE4pL6xpqEDJtucpgfoZJsT3J4Olcf3wd+xCwhVbnc+011oyd7rkJx3/b/Ibs6/oHke1w7lMioCSq60MsRLfuq6cvjwJJf9NV3AltP32a1F4Gs9O0Qbyy4+B/ByJ+woOm+egLlba6HuwbuIQMNzOBY6N+NkAwz8DMK5Gm/EdVbklEJfcw4T8LlpDyzPKU2sO5B5qoGNKde6WNcG0zaUM89XVRZAoH0XI68A/8fzmfklbB7XGMCdDyWvYP8lDyNYWVEYIWCwLRsqKgogI/+CeQIwA4VnoYlWCqsO14Pv268R10JBawpuqfOW7XYw6yD5T025sDTbYa6FtIC2ufu0B2ZsqoKUQzfhy0BAJY93JXz+zuEg3n7cxCDWI6/YxuP9qIro9Q1qkheH02jX4zxIsnFIo3oBi7jX0gvTN1bCzMxq/ffml2ieN01AtIAN97xR2M0QoLXzep438tXDPtoCjJJHnK9thTPVXv4C1hffhYGfxsgv23+DfSr7fwRh6b4b/AQYJY+WwZ1H8spc5etFso6dRkVA2pF6w7ZZnHuN2QZ3XpmPr09XPWdjpgrIOusxRD4UaBvFQhjMIi8LYcXAKHkFaBvcee5BXCQ3Q58/AJtO3ouZvBIPerYRzRJgBuzxCgh9qK+93xG1sDSamGJzwRXPu/ge6l90+iMCdUyVVcpvveJOOBCGsqiFLa3SYpYbnr/xcScdGEbLW1/Es7ZaWmQdyCgeJMPF3bM1Xi444GgE6ejt6MVdiXaN/fK6SGgxbyJi/Dj2t6HNnwgYhzwkrHXOV5p8bv6EqCEIhFapXUrsgCdyg1sMh0S/TrDSWSMb3Va6asw0uokzVbtbb6UpqC6BbeMX0ulq3d9LYAccm8gYJLwJiyrkIUGi1RG20TuwiYwpFnMtdgNN/7kNkbtxbewFq9lG4/gDAouhXpppM0sAAAAASUVORK5CYII=" alt="">Slides Enhancer</header>
 <main>
 <h1>Make room for your slide</h1>
-<p class="lead">Hide the right toolbar, stop accidental slide changes and set the radius of each corner. Look for the blue wand in Chrome or the sliders icon in Google Slides.</p>
+<p class="lead">Hide the right toolbar, stop accidental slide changes and set the radius of each corner. Look for the wand and sparkles in Chrome or the sliders icon in Google Slides.</p>
 <div class="split">
 <section class="guide">
 <h2>Install in Chrome</h2>
-<p>Choose <b>Add to Chrome</b> in the store. Already installed Slides Wide from the store? It updates through the same listing.</p>
+<p>Open the link below in Chrome. Select <b>Add to Chrome</b>, then <b>Add extension</b>.</p>
 <a class="pill" href="https://chromewebstore.google.com/detail/dhfccolgpadpmcmdkbkhgbmdjfhgnnfn" target="_blank" rel="noopener noreferrer">Open Chrome Web Store <span aria-hidden="true">↗</span></a>
-<p class="hint">If the listing still says <b>Slides Wide</b>, <a href="Slides-Enhancer.zip" download>download the ZIP</a> for version 2 while Google reviews the update.</p>
-<hr>
-<details open><summary>Installing from a ZIP?</summary>
-<ol>
-<li><a href="Slides-Enhancer.zip" download>Download <b>Slides-Enhancer.zip</b></a> and unzip it. Keep the extracted folder somewhere permanent.</li>
-<li>Open <code>chrome://extensions</code> and turn off any other copy of Slides Wide or Slides Enhancer in this profile.</li>
-<li>Turn on <b>Developer mode</b>, choose <b>Load unpacked</b> and select the folder containing <code>manifest.json</code>.</li>
-</ol></details>
 <hr>
 <h3>Open your deck</h3>
-<p>Let your changes finish saving, then reload Slides and set the zoom to <b>Fit</b>. Click the split-window icon to show or hide the right toolbar.</p>
+<p>Open a presentation in Google Slides and set the zoom to <b>Fit</b>. If your deck is already open, let it finish saving and reload the tab first.</p>
+<p>Click the split-window icon to show or hide the right toolbar.</p>
 </section>
 <section class="preview" aria-label="Interactive corner demo">
 <div class="heading"><h2>Try rounded corners</h2><button id="reset">Reset</button></div>
